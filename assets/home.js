@@ -1,4 +1,4 @@
-/* PatGames home v2 — game library + public request board */
+/* PatGames home v3 — game library + public request board */
 (function () {
     'use strict';
 
@@ -6,7 +6,13 @@
     var API_BASE = window.PG_API || 'https://patgame-9me4c4v-preview-4200.runable.site';
 
     var GAMES = [
-        { id: 'tycoon-town', name: 'Tycoon Town', emoji: '🏙️', ver: 'v1.0', isNew: true, color: '#ffc94a', genre: 'Strategy · Board',
+        { id: 'pokemon-pixel-trails', name: 'Pokémon: Pixel Trails', emoji: '⚡', ver: 'v1.0', isNew: true, color: '#f3b682', genre: 'Retro RPG · Adventure',
+          desc: 'Pick a starter, explore three routes, fill your Pokédex, take on three arena teams, or play the silhouette quiz.',
+          modes: ['solo'], players: '1P', cats: ['adventure'] },
+        { id: 'bumper-blitz', name: 'Bumper Blitz', emoji: '💥', ver: 'v1.0', isNew: true, color: '#61ebcc', genre: 'Arcade · Knockout',
+          desc: 'Dash into your rival and knock them off a shrinking arena. Play vs CPU, share a keyboard, or meet online with a room code.',
+          modes: ['online', 'local', 'solo'], players: '1–2P', cats: ['online', 'local', 'action'] },
+        { id: 'tycoon-town', name: 'Tycoon Town', emoji: '🏙️', ver: 'v1.0', color: '#ffc94a', genre: 'Strategy · Board',
           desc: 'Monopoly-style property game: buy streets, build houses and hotels, trade and auction. Up to 6 friends online with a room code, or vs bots.',
           modes: ['online', 'local', 'solo'], players: '2–6P', cats: ['online', 'local', 'strategy'] },
         { id: 'beat-battle', name: 'Beat Battle', emoji: '🎤', ver: 'v1.0', color: '#ff3fbf', genre: 'Rhythm',
@@ -40,6 +46,7 @@
         { id: 'local', label: '🎮 Same device' },
         { id: 'idle', label: '⏳ Idle' },
         { id: 'action', label: '⚡ Action' },
+        { id: 'adventure', label: '◆ Adventure' },
         { id: 'strategy', label: '🧠 Strategy' },
         { id: 'horror', label: '👻 Horror' },
         { id: 'fav', label: '★ Favorites' }
@@ -189,7 +196,6 @@
         markPlayed(g.id);
         setTimeout(function () { location.href = 'games/' + g.id + '/'; }, 650);
     });
-    $('#spotlight').addEventListener('click', function () { markPlayed('tycoon-town'); });
 
     // ---------- request board ----------
     var items = [], sort = 'top', reqFilter = 'all', isAdmin = false, online = true;

@@ -1,4 +1,4 @@
-import{r as bt,j as pa}from"./index-DyzT0SqF.js";const va=`
+import{r as bt,j as pa}from"./index-CgcKUPLQ.js";const va=`
 
 <!-- HUD -->
 <div id="hud">
